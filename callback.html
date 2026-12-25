@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Retorno da autorização</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<h1 id="titulo">Retorno da autorização</h1>
+<p id="texto">Copie o endereço completo da barra do navegador e cole no terminal.</p>
+<button id="copiar" hidden>Copiar endereço</button>
+<p id="aviso" role="status"></p>
+</main>
+<script>
+// Tudo acontece neste navegador: a página não envia nem guarda o código.
+const p = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+if (p.has('code')) {
+  $('titulo').textContent = 'Autorização recebida';
+  $('texto').textContent = 'Copie o endereço e cole no terminal para concluir a conexão. Não compartilhe este endereço com ninguém.';
+  $('copiar').hidden = false;
+  $('copiar').onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); $('aviso').textContent = 'Endereço copiado.'; }
+    catch { $('aviso').textContent = 'Não foi possível copiar. Copie direto da barra do navegador.'; }
+  };
+} else if (p.has('error')) {
+  $('titulo').textContent = 'Autorização não concluída';
+  $('texto').textContent = 'O Mercado Livre não autorizou o acesso. Rode a ação "conectar" novamente.';
+} else {
+  $('texto').textContent = 'Esta página é usada somente ao conectar a conta. Não há nada para fazer aqui agora.';
+}
+</script>
+</body>
+</html>

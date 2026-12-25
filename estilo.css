@@ -1,0 +1,9 @@
+:root{color-scheme:light}
+body{margin:0;background:#f6f7f5;color:#1d2b26;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:56px 20px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.2rem;margin:36px 0 8px}
+a{color:#17634a}
+button{font:inherit;font-weight:600;color:#fff;background:#17634a;border:0;border-radius:6px;padding:12px 20px;cursor:pointer}
+button:focus-visible{outline:3px solid #8cc7b0;outline-offset:2px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid #d3dad5;font-size:.9rem;color:#53625b}
